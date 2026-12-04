@@ -1,0 +1,43 @@
+
+name: First GitHub Actions CI Pipeline
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build:
+    name: Build and Test Application
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Check Application Files
+        run: |
+          echo "Checking project files..."
+          ls -la
+          test -f index.html
+
+      - name: Validate HTML File
+        run: |
+          grep -q "<html>" index.html
+          grep -q "</html>" index.html
+          echo "HTML validation successful!"
+
+      - name: Build Application
+        run: |
+          mkdir -p build
+          cp index.html build/
+          echo "Build completed successfully!"
+
+      - name: Display Build Output
+        run: |
+          ls -la build
+          echo "CI Pipeline completed successfully!"
